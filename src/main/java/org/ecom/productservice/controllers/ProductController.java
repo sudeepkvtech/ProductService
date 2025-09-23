@@ -2,6 +2,7 @@ package org.ecom.productservice.controllers;
 
 import lombok.Getter;
 import org.ecom.productservice.models.Product;
+import org.ecom.productservice.services.ProductService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
@@ -12,10 +13,16 @@ import java.util.List;
 @RequestMapping("/products")
 public class ProductController {
 
+    private ProductService productService;
+
+    public ProductController(ProductService productService) {
+        this.productService = productService;
+    }
+
     //http://localhost:8080/products/1 --> get single product with id = 1
     @GetMapping("/{id}")
     public Product getSingleProduct(@PathVariable("id") Long productId) {
-        return new Product();
+        return productService.getSingleProduct(productId);
     }
 
     //http://localhost:8080/products --> get all products

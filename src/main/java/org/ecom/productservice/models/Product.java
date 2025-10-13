@@ -1,6 +1,8 @@
 package org.ecom.productservice.models;
 
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.ManyToOne;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -8,14 +10,22 @@ import lombok.Setter;
 
 
 @Setter
+@Entity(name = "products")
 public class Product extends BaseModel {
 
     private String title;
     private Double price;
+    @ManyToOne
     private Category category;
 
     private String description;
     private String image;
+
+    /*
+      1                 1
+    Product --------> Category --> M to 1: --> 1 side's id will be on many side.
+      M                 1                  Here category id will be on product side
+     */
 
     public void setCategory(Category category) {
         this.category = category;

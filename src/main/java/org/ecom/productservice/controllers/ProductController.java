@@ -3,6 +3,7 @@ package org.ecom.productservice.controllers;
 import lombok.Getter;
 import org.ecom.productservice.models.Product;
 import org.ecom.productservice.services.ProductService;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
@@ -28,7 +29,10 @@ public class ProductController {
     //http://localhost:8080/products --> get all products
     @GetMapping
     public List<Product> getAllProduct(){
-        return new ArrayList<>();
+        return productService.getAllProduct();
+
+       // ResponseEntity<Product> responseEntity = new ResponseEntity<>(new Product(), null, null);
+
     }
 
     @PostMapping
